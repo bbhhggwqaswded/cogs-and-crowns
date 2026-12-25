@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Cogs & Crowns roster</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pick a race and a class for our Minecraft modpack, or tell us the character you wish you could play.">
+<meta name="description" content="Pick a race and a class for Dust's Minecraft modpack, or describe the character you wish you could play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/">
 <meta property="og:title" content="Who would you play in Cogs & Crowns?">
-<meta property="og:description" content="Pick a race and a class for our Minecraft modpack, or tell us the character you wish you could play.">
+<meta property="og:description" content="Pick a race and a class for Dust's Minecraft modpack, or describe the character you wish you could play.">
 <meta property="og:image" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="672">
@@ -99,20 +99,20 @@ figcaption b{font-size:26px;display:block;margin-bottom:3px}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Who would you play in Cogs & Crowns?</h1>
-    <p>Tap a race and a class or two, and write down the character you've got in your head. Then send me a DM of your answer. We'll use the answers to decide what to build next.</p>
+    <p>Tap a race and a class or two, and write down the character you've got in your head. Then send Dust a DM of your answer. I'll use the answers to decide what to build next.</p>
   </div>
 </header>
 
 <section class="band" id="dream"><div class="wrap">
   <h2>What's your dream character?</h2>
-  <p>Ignore the lists for a minute. If you could play anything at all, what would it be? Weird is fine, and it doesn't have to match something we already have.</p>
+  <p>Ignore the lists for a minute. If you could play anything at all, what would it be? Weird is fine, and it doesn't have to match something I already have.</p>
   <div class="write">
     <div class="page">
       <label for="wish">My dream character</label>
       <textarea id="wish" maxlength="1500" placeholder="I'm a ...&#10;In a fight I ...&#10;My team wants me around because ...&#10;The move I'd show off is ..."></textarea>
       <div><button id="lines" type="button">Start with these lines</button><span>It gets copied together with your pick.</span></div>
     </div>
-    <div class="asked" id="asked"><h3>What our testers asked for</h3></div>
+    <div class="asked" id="asked"><h3>What my testers asked for</h3></div>
   </div>
 </div></section>
 
@@ -182,7 +182,7 @@ const RACES=[
 const CLASSES=[
 ['Elemental','Magic','Built','Fighter','Fire, frost, storm and nature. Hit someone with two different ones and they react. Fire plus storm explodes.'],
 ['Psionic','Magic','Built','Control','Lift someone off the ground with your mind, then throw them. You also get armor made of amethyst.'],
-['Holy','Magic','Built','Support','Our healer. One Mend gives a friend a quarter of their health back, and you can revive people from 6 blocks away.'],
+['Holy','Magic','Built','Support','The healer. One Mend gives a friend a quarter of their health back, and you can revive people from 6 blocks away.'],
 ['Arcane','Magic','Planned','Fighter','Plain magic, no element. Missiles and barriers, plus ways to cancel what other casters are doing.'],
 ['Shadow','Magic','Planned','Assassin','For sneaky players. You curse people from the dark and live off the health you drain.'],
 ['Spatial','Magic','Planned','Control','Mostly teleporting. There will be portals, and a gravity well that pulls everyone into one spot.'],
@@ -196,7 +196,7 @@ const CLASSES=[
 ['Engineer','Tech','Built','Control','Turns a random patch of grass into a safe spot. There are barricades and turrets, and a bubble that soaks up shots.'],
 ['Pilot','Tech','Built','Siege','For anything you can fly, drive or climb into. Airships, ground vehicles and mechs all count, and from Age III you pick one to focus on.'],
 ['Demolitionist','Tech','Planned','Siege','If it explodes or melts something, it goes here. Yes, there will be a flamethrower.'],
-['Field Medic','Tech','Planned','Support','Healing without magic. The part we\'re looking forward to is a drone that revives people.'],
+['Field Medic','Tech','Planned','Support','Healing without magic. The part I\'m looking forward to is a drone that revives people.'],
 ['Saboteur','Tech','Planned','Assassin','Breaks other people\'s stuff. You\'ll be able to hack an enemy turret and leave by grapple hook.'],
 ['Shotgun','Firearms','Built','Fighter','Get close. It knocks people back and breaks shields, and Dragon\'s Breath shells set them on fire.'],
 ['Pistol','Firearms','Started','Fighter','Cowboy stuff. Draw fast, fan the hammer.'],
@@ -290,7 +290,7 @@ try{const old=JSON.parse(localStorage.getItem('roster-pick'));if(old&&(!old.race
 
 $('raceGrid').innerHTML=RACES.map(([n,st,t,g,w])=>`<button class="card" type="button" data-race="${n}" aria-pressed="false"><img alt="" src="${bodies[n].toDataURL()}"><span><b class="n">${n}</b><span class="meta"><span class="tag ${st}">${st}</span></span><span>${t}</span><span class="good">${g}</span><span class="weak">${w}</span></span></button>`).join('');
 document.querySelectorAll('[data-g]').forEach(el=>{el.innerHTML=CLASSES.filter(c=>c[1]===el.dataset.g).map(([n,,st,role,t])=>`<button class="card" type="button" data-class="${esc(n)}" aria-pressed="false"><img alt="" src="${icons[n].toDataURL()}"><span><b class="n">${esc(n)}</b><span class="meta"><span class="tag ${st}" style="display:inline">${st}</span> · ${role}</span><span>${t}</span></span></button>`).join('')});
-$('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. We can\'t build them all at once, so tell us which one you want.</figure>';
+$('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. I can\'t build them all at once, so tell Dust which one you want.</figure>';
 document.querySelectorAll('#asked').forEach(el=>el.insertAdjacentHTML('beforeend',[
 ['A gremlin in a mech in a mech','Gremlin','Gremlin Pilot with a mech that can pilot another larger mech.'],
 ['A ground controlling magic healer and buffer','Forgeborn','That became Holy with some Engineer, on a Forgeborn who can boost the team\'s gear.'],
@@ -356,7 +356,7 @@ $('wish').addEventListener('input',bar);
 $('lines').addEventListener('click',()=>{const t=$('wish');if(!t.value.trim())t.value=LINES;t.focus();const end=t.value.indexOf('\n');if(t.value===LINES)t.setSelectionRange(end,end);bar()});
 $('clear').addEventListener('click',()=>{pick={race:'',classes:[]};show()});
 $('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now DM it to me'}
+  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now DM it to Dust'}
   catch{const t=$('text');t.value=words();t.hidden=false;t.focus();t.select();$('copy').textContent='Copy the text below'}
 });
 const sizes=new ResizeObserver(scene);sizes.observe($('stage'));
