@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <title>Cogs & Crowns roster</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Pick a race and a class for Dust's Minecraft modpack, or describe the character you wish you could play.">
+<meta name="description" content="Pick a race and a class for my Minecraft modpack, or tell me the character you wish you could play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/">
 <meta property="og:title" content="Who would you play in Cogs & Crowns?">
-<meta property="og:description" content="Pick a race and a class for Dust's Minecraft modpack, or describe the character you wish you could play.">
+<meta property="og:description" content="Pick a race and a class for my Minecraft modpack, or tell me the character you wish you could play.">
 <meta property="og:image" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="672">
@@ -290,7 +290,7 @@ try{const old=JSON.parse(localStorage.getItem('roster-pick'));if(old&&(!old.race
 
 $('raceGrid').innerHTML=RACES.map(([n,st,t,g,w])=>`<button class="card" type="button" data-race="${n}" aria-pressed="false"><img alt="" src="${bodies[n].toDataURL()}"><span><b class="n">${n}</b><span class="meta"><span class="tag ${st}">${st}</span></span><span>${t}</span><span class="good">${g}</span><span class="weak">${w}</span></span></button>`).join('');
 document.querySelectorAll('[data-g]').forEach(el=>{el.innerHTML=CLASSES.filter(c=>c[1]===el.dataset.g).map(([n,,st,role,t])=>`<button class="card" type="button" data-class="${esc(n)}" aria-pressed="false"><img alt="" src="${icons[n].toDataURL()}"><span><b class="n">${esc(n)}</b><span class="meta"><span class="tag ${st}" style="display:inline">${st}</span> · ${role}</span><span>${t}</span></span></button>`).join('')});
-$('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. I can\'t build them all at once, so tell Dust which one you want.</figure>';
+$('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. I can\'t build them all at once, so tell me which one you want.</figure>';
 document.querySelectorAll('#asked').forEach(el=>el.insertAdjacentHTML('beforeend',[
 ['A gremlin in a mech in a mech','Gremlin','Gremlin Pilot with a mech that can pilot another larger mech.'],
 ['A ground controlling magic healer and buffer','Forgeborn','That became Holy with some Engineer, on a Forgeborn who can boost the team\'s gear.'],
