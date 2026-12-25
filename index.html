@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cogs & Crowns roster</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pick a race and a class for our Minecraft modpack, or tell us the character you wish you could play.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/">
+<meta property="og:title" content="Who would you play in Cogs & Crowns?">
+<meta property="og:description" content="Pick a race and a class for our Minecraft modpack, or tell us the character you wish you could play.">
+<meta property="og:image" content="https://bbhhggwqaswded.github.io/cogs-and-crowns/preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="672">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#38622f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Jersey+15&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17242b;--sky:#9bd7ef;--meadow:#38622f;--arcane:#432a66;--tech:#96461c;--dusk:#1d4a66;--gold:#ffd23f;--card:#fcfdf9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip;padding-bottom:104px}
+h1,h2,h3,b.n{font-family:"Jersey 15","Courier New",monospace;font-weight:400;line-height:1;margin:0}
+h1{font-size:clamp(42px,5.4vw,66px);max-width:21ch}
+h2{font-size:clamp(38px,4.4vw,52px)}
+h3{font-size:31px;margin:0 0 12px}
+p{margin:0}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(28px,4vw,52px) max(4vw,16px);color:#fff}
+.band>.wrap>p{max-width:66ch;margin:10px 0 22px;font-size:17px}
+#stage{position:relative;height:clamp(500px,66vh,640px);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#stage .wrap{position:relative;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+#stage p{max-width:46ch;margin-top:12px;font-size:17px}
+#races{background:var(--meadow)}
+#dream{background:var(--meadow);padding-bottom:0}
+.write{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 40px;align-items:start}
+.page{background:#f3e5c3;color:var(--ink);border:4px solid #7a4f28;box-shadow:0 4px 0 #0004;border-radius:4px;padding:14px 18px 12px}
+.page label{font:400 27px/1.1 "Jersey 15",monospace;display:block}
+#wish{display:block;width:100%;height:232px;margin:6px 0 10px;padding:0;border:0;resize:vertical;color:inherit;font:17px/29px "Atkinson Hyperlegible",Verdana,sans-serif;background:repeating-linear-gradient(transparent 0 27px,#c9b07e 27px 28px,transparent 28px 29px) local}
+#wish::placeholder{color:#6b5636;opacity:1}
+#wish:focus{outline:none}.page:focus-within{outline:4px solid #fff}
+.page div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14.5px}
+.page button{min-height:44px;border:0;border-radius:4px;padding:0 16px;font-weight:700;background:#7a4f28;color:#fff}
+.page button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.asked{display:grid;gap:16px}
+.asked h3{margin:0}
+.asked>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.asked img{width:84px;image-rendering:pixelated;display:block}
+.asked q{display:block;font:400 26px/1.08 "Jersey 15",monospace;margin-bottom:5px}
+.halves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#arcane{background:var(--arcane)}#tech{background:var(--tech)}
+#arcane .wrap{max-width:620px;margin-right:0}#tech .wrap{max-width:620px;margin-left:0}
+.halves h3{margin-top:26px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+#raceGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+button{font:inherit;color:inherit;cursor:pointer}
+.card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;text-align:left;background:var(--card);color:var(--ink);border:0;border-radius:4px;padding:12px;position:relative;box-shadow:0 4px 0 #0004}
+.card img{width:76px;image-rendering:pixelated;display:block}
+.card b.n{font-size:27px;display:block}
+.card span{display:block}
+.card .meta{font-size:14px;margin:3px 0 5px;color:#48565d}
+.card .good,.card .weak{font-size:14.5px;margin-top:6px;padding-left:18px;position:relative}
+.good::before,.weak::before{position:absolute;left:0;font-weight:700}
+.good::before{content:"+";color:#2c7a2a}.weak::before{content:"–";color:#b3341f}
+.tag{font-weight:700}
+.Built{color:#23691f}.Started{color:#8a5200}.Planned{color:#5a4b8a}
+.card:hover{background:#fff}
+.card:focus-visible,.bar button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.card[aria-pressed=true]{background:var(--gold);box-shadow:0 0 0 4px #fff,0 6px 0 4px #0004}
+.card[aria-pressed=true] .meta,.card[aria-pressed=true] .tag{color:#3b2c00}
+.card[aria-pressed=true]::after{content:attr(data-as);position:absolute;right:8px;top:-12px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:3px}
+#game{background:var(--dusk)}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}
+figure{margin:0;background:#0c2433;border-radius:4px;overflow:hidden}
+figure img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.next{background:var(--gold);color:var(--ink);padding:20px;display:flex;flex-direction:column;justify-content:flex-end;font-size:17px}
+.next b{font-size:36px;margin-bottom:8px}
+figcaption{padding:10px 12px 13px;font-size:15px}
+figcaption b{font-size:26px;display:block;margin-bottom:3px}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;font-size:15.5px;margin:0 0 22px}
+.key b{color:var(--gold)}
+.bar{position:fixed;inset:auto 0 0;background:#14211f;color:#fff;padding:12px max(4vw,16px) calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.bar .wrap{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+#pick{flex:1 1 260px;font:400 27px/1.05 "Jersey 15",monospace}
+#pick small{display:block;font:400 14.5px/1.35 "Atkinson Hyperlegible",Verdana,sans-serif;color:#cfdcd8;margin-top:2px}
+.bar button{min-height:46px;border:0;border-radius:4px;padding:0 20px;font-weight:700;background:#314541}
+#copy{background:var(--gold);color:var(--ink)}
+.bar button:disabled{opacity:.45;cursor:default}
+#text{flex:1 0 100%;height:104px;font:16px/1.4 "Atkinson Hyperlegible",Verdana,sans-serif;padding:10px;border:0;border-radius:4px}
+@media(min-width:1000px){#stage{height:clamp(612px,68vh,680px)}}
+@media(max-width:1080px){#raceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.write{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:700px){.halves{grid-template-columns:minmax(0,1fr)}#arcane .wrap,#tech .wrap{max-width:none}.shots{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{height:560px}}
+@media(max-width:560px){#raceGrid{grid-template-columns:minmax(0,1fr)}.shots{gap:10px}figcaption{font-size:14px}.bar button{padding:0 14px}#pick{font-size:24px;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header id="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Who would you play in Cogs & Crowns?</h1>
+    <p>Tap a race and a class or two, and write down the character you've got in your head. Then copy it into our chat. We'll use the answers to decide what to build next.</p>
+  </div>
+</header>
+
+<section class="band" id="dream"><div class="wrap">
+  <h2>What's your dream character?</h2>
+  <p>Ignore the lists for a minute. If you could play anything at all, what would it be? Weird is fine, and it doesn't have to match something we already have.</p>
+  <div class="write">
+    <div class="page">
+      <label for="wish">My dream character</label>
+      <textarea id="wish" maxlength="1500" placeholder="I'm a ...&#10;In a fight I ...&#10;My team wants me around because ...&#10;The move I'd show off is ..."></textarea>
+      <div><button id="lines" type="button">Start with these lines</button><span>It gets copied together with your pick.</span></div>
+    </div>
+    <div class="asked" id="asked"><h3>What our testers asked for</h3></div>
+  </div>
+</div></section>
+
+<section class="band" id="races"><div class="wrap">
+  <h2>Pick a race</h2>
+  <p>Any race can play any class. They all have something they're good at and something that will annoy you.</p>
+  <div class="key"><span><b>Built</b> you can play it in the test version</span><span><b>Started</b> the guns shoot, most skills are missing</span><span><b>Planned</b> only an idea so far, might change</span></div>
+  <div class="grid" id="raceGrid"></div>
+</div></section>
+
+<div class="halves" id="classes">
+  <section class="band" id="arcane"><div class="wrap">
+    <h2>Arcane classes</h2>
+    <p>The first one you tap is your main class and the second gets mixed in. Taking one from each side is allowed.</p>
+    <h3>Magic</h3><div class="grid" data-g="Magic"></div>
+    <h3>Martial</h3><div class="grid" data-g="Martial"></div>
+  </div></section>
+  <section class="band" id="tech"><div class="wrap">
+    <h2>Tech classes</h2>
+    <p>For people who would rather build the problem away, or shoot it. At the same level this side should be as strong as Arcane.</p>
+    <h3>Tech</h3><div class="grid" data-g="Tech"></div>
+    <h3>Firearms</h3><div class="grid" data-g="Firearms"></div>
+  </div></section>
+</div>
+
+<section class="band" id="game"><div class="wrap">
+  <h2>What's in the game already</h2>
+  <p>Screenshots from the test version. There will be five Ages, and everything here is finished up to Age II.</p>
+  <div class="shots" id="shots"></div>
+</div></section>
+
+<div class="bar"><div class="wrap">
+  <div id="pick" aria-live="polite"></div>
+  <button id="clear" type="button">Clear picks</button>
+  <button id="copy" type="button">Copy my answer</button>
+  <textarea id="text" readonly hidden aria-label="Your answer as text"></textarea>
+</div></div>
+
+<script>
+{
+const RACES=[
+['Human','Planned','Regular people. The one to take if you want Tech and Arcane at the same time.','Skills that combine the two are cheaper, and your lower side levels up faster','Not the best at anything',
+ {skin:'#c98f6b',hair:'#4a2f1d',top:'#3e7cb1',legs:'#4b4a63',eye:'#2f5fa8'},[[4,8,1,3,'#8a5a2b'],[5,10,1,2,'#8a5a2b'],[6,12,1,2,'#8a5a2b'],[7,14,1,2,'#8a5a2b'],[8,16,2,2,'#c79343'],[7,18,2,1,'#e0b64a']]],
+['Beastkin','Built','Part animal. Later on you choose between Wolf, Bear and Big Cat.','Strong up close, and can sense enemies nearby','Aims and reloads guns 25% slower',
+ {skin:'#c58a52',hair:'#7a4824',top:'#6d5a3a',legs:'#4a3a26',eye:'#e8b21e'},[[4,-3,1,1,'#7a4824'],[4,-2,2,2,'#7a4824'],[5,-1,1,1,'#e0a58a'],[11,-3,1,1,'#7a4824'],[10,-2,2,2,'#7a4824'],[10,-1,1,1,'#e0a58a'],[3,8,10,2,'#9b6a3c'],[4,10,8,1,'#8a5a30'],[0,18,1,3,'#efe6d2'],[2,18,1,3,'#efe6d2'],[13,18,1,3,'#efe6d2'],[15,18,1,3,'#efe6d2'],[12,22,6,2,'#7a4824'],[17,17,2,6,'#7a4824'],[17,15,2,2,'#efe6d2'],[5,7,1,1,'#fff'],[10,7,1,1,'#fff']]],
+['Forgeborn','Built','Dwarves, more or less. You end up a Runesmith or a Forgemaster.','Can make the whole team\'s gear better. Also a fast miner who handles heat well','Walks 5% slower',
+ {skin:'#d39a78',hair:'#b5461c',top:'#59636b',legs:'#3b3f4a',eye:'#3d2415'},[[4,5,8,4,'#c9531f'],[5,9,6,3,'#c9531f'],[6,12,4,2,'#a8421a'],[7,6,2,1,'#7a2c10'],[4,-1,8,2,'#8d9aa4'],[3,1,10,1,'#59636b'],[7,-2,2,1,'#e0b64a'],[5,14,6,6,'#7a4f28'],[0,8,4,3,'#8d9aa4'],[12,8,4,3,'#8d9aa4']]],
+['Gremlin','Built','1.4 blocks tall. Junkers patch things up with scrap, Wreckers leave junk for people to trip over.','Runs on all fours through 1-block gaps and can wriggle out of traps','2 hearts less, and spells cost 20% more Mana',
+ {skin:'#7fae4a',hair:'#7fae4a',top:'#a5622c',legs:'#5b4a3a',eye:'#1c1c14',T:9,L:7},[[0,2,4,2,'#7fae4a'],[-3,1,3,2,'#7fae4a'],[-1,3,3,1,'#c98a7a'],[12,2,4,2,'#6b9640'],[16,1,3,2,'#6b9640'],[14,3,3,1,'#c98a7a'],[4,1,8,2,'#5b3a1e'],[5,0,3,3,'#d9a531'],[9,0,2,3,'#d9a531'],[6,1,1,1,'#8fe0e8'],[9,1,1,1,'#8fe0e8'],[5,10,2,4,'#5b3a1e'],[9,10,2,3,'#8d9aa4'],[6,7,1,1,'#fff']]],
+['Clockwork','Planned','A wind-up robot.','Has room for an extra steam-powered body part, and doesn\'t mind poison or hunger as much','Lightning hurts more and healing spells do less',
+ {skin:'#d0953a',hair:'#a56c22',top:'#b87a2b',legs:'#7d5a2c',eye:'#6ff0ff',boots:'#4a3a26'},[[5,4,6,1,'#2a1d18'],[5,4,2,1,'#6ff0ff'],[9,4,2,1,'#6ff0ff'],[5,6,6,1,'#6e4715'],[6,6,1,1,'#e8c06a'],[8,6,1,1,'#e8c06a'],[7,-2,2,2,'#8d9aa4'],[6,10,4,4,'#5b3a1e'],[7,9,2,6,'#e8c06a'],[5,11,6,2,'#e8c06a'],[7,11,2,2,'#6ff0ff'],[16,9,2,2,'#8d9aa4'],[18,7,3,2,'#8d9aa4'],[18,11,3,2,'#8d9aa4'],[1,12,2,1,'#5b3a1e'],[13,12,2,1,'#5b3a1e']]],
+['Salvager','Planned','If your airship crashes, these are the people who show up to take it apart.','Gets more out of wrecks and repairs vehicles faster','Spells are a bit weaker, with less Mana to cast them',
+ {skin:'#b98260',hair:'#3a3a3a',top:'#6f6a4a',legs:'#54483a',eye:'#222'},[[4,-1,8,3,'#8a3b26'],[3,2,10,1,'#6d2c1b'],[4,6,8,3,'#8a3b26'],[5,5,6,1,'#a54a30'],[0,7,5,3,'#8d9aa4'],[0,10,4,1,'#59636b'],[5,11,3,3,'#8c8350'],[9,13,2,3,'#4d5b63'],[12,14,4,2,'#d9a531'],[4,17,2,3,'#c9743a'],[10,17,2,3,'#59636b']]],
+['Skyfolk','Planned','Would rather be on an airship.','Better pilots. Falling hurts less, and they can leap and float back down','A little less armor on the ground',
+ {skin:'#d9e6ee',hair:'#f7fbff',top:'#4fa3cf',legs:'#e4edf2',eye:'#2b8bd0',boots:'#c79343'},[[3,0,1,5,'#f7fbff'],[12,-1,2,3,'#f7fbff'],[4,-1,8,1,'#f7fbff'],[4,8,8,2,'#f2a33a'],[12,8,5,2,'#f2a33a'],[17,7,4,2,'#d98622'],[20,5,2,2,'#d98622'],[7,11,2,5,'#f7fbff'],[-2,10,2,6,'#f7fbff'],[-3,8,1,5,'#dcecf5'],[16,11,2,6,'#f7fbff'],[18,11,1,4,'#dcecf5']]],
+['Sylvan','Planned','Elves, basically.','Mana comes back faster and nature spells are stronger','Less health',
+ {skin:'#e2bd94',hair:'#d8b24a',top:'#3f7f3a',legs:'#6b4f33',eye:'#2f8a3a'},[[2,3,2,2,'#e2bd94'],[1,2,1,2,'#e2bd94'],[12,3,2,2,'#cfa67c'],[14,2,1,2,'#cfa67c'],[4,2,1,6,'#d8b24a'],[11,2,1,6,'#c49d38'],[4,0,8,1,'#4f9a3f'],[5,-1,2,1,'#6fc04f'],[9,-1,2,1,'#6fc04f'],[3,8,10,2,'#5fa548'],[4,10,2,3,'#5fa548'],[10,10,2,2,'#5fa548'],[7,9,2,2,'#e0b64a'],[3,16,1,8,'#2f6330'],[12,16,1,8,'#2f6330']]],
+['Hollowborn','Planned','Shadow people, for anyone who only logs on at 2 am.','Stronger at night and in dark places, and can steal health','Weaker in sunlight. Holy magic hurts them more',
+ {skin:'#7d7896',hair:'#23202e',top:'#2f2a40',legs:'#23202e',eye:'#ff4d5e',boots:'#15131c'},[[3,-1,10,3,'#2f2a40'],[3,2,1,7,'#2f2a40'],[12,2,1,7,'#23202e'],[5,-2,6,1,'#2f2a40'],[5,4,2,1,'#ff4d5e'],[9,4,2,1,'#ff4d5e'],[4,8,8,2,'#463e5e'],[7,10,2,2,'#c0293a'],[3,20,1,8,'#2f2a40'],[12,20,1,6,'#23202e'],[2,24,1,5,'#2f2a40'],[13,23,1,6,'#23202e']]],
+['Aetherborn','Planned','Made of magic all the way through.','The most Mana of any race. Arcane and Spatial spells recharge faster too','Bullets hurt more, and most steam parts won\'t fit',
+ {skin:'#8fe6f2',hair:'#d7fbff',top:'#58b9e6',legs:'#3f8ed0',eye:'#fff',boots:'#2f6fb8'},[[5,-2,2,2,'#d7fbff'],[8,-3,2,3,'#d7fbff'],[5,4,2,1,'#fff'],[9,4,2,1,'#fff'],[6,10,4,4,'#f4a7ff'],[7,9,2,6,'#f4a7ff'],[7,11,2,2,'#fff'],[1,10,2,1,'#d7fbff'],[13,12,2,1,'#d7fbff'],[5,22,2,1,'#d7fbff'],[9,25,2,1,'#8fe6f2'],[-2,4,2,2,'#f4a7ff'],[17,2,2,2,'#d7fbff'],[18,13,1,1,'#f4a7ff'],[-3,15,1,1,'#d7fbff']]],
+['Mindborn','Planned','They can hear what you\'re thinking.','Hard to interrupt or confuse, with stronger Psionic spells','Less health',
+ {skin:'#cbb2e0',hair:'#5b3a8a',top:'#7a4fb0',legs:'#5d3a90',eye:'#7a2fd0',boots:'#e0b64a'},[[7,1,2,2,'#e05bd0'],[7,1,1,1,'#ffd0fa'],[4,2,1,7,'#5b3a8a'],[11,2,1,7,'#4a2d74'],[4,8,8,1,'#e0b64a'],[7,9,2,14,'#e0b64a'],[4,20,8,8,'#7a4fb0'],[7,20,2,8,'#e0b64a'],[-3,8,2,3,'#c58bff'],[-3,7,1,1,'#ecd6ff'],[17,5,2,3,'#c58bff'],[18,4,1,1,'#ecd6ff']]],
+['Tinling','Planned','Tiny people who live in the ropes of an airship and carry guns that are too big for them.','Quick, and good at climbing and shooting','Barely hurts anyone in melee, and gets knocked back further',
+ {skin:'#e6b48e',hair:'#d2622a',top:'#7a4f28',legs:'#3f5a78',eye:'#2f5a3a',T:8,L:6},[[3,-1,10,2,'#8a5a2b'],[3,1,2,5,'#8a5a2b'],[11,1,2,5,'#74481f'],[5,0,3,2,'#c9743a'],[8,0,3,2,'#c9743a'],[6,0,1,1,'#8fe0e8'],[9,0,1,1,'#8fe0e8'],[4,2,1,1,'#d2622a'],[4,8,8,1,'#efe6d2'],[7,9,2,5,'#d9a531'],[13,13,2,2,'#d9a531']]]
+];
+const CLASSES=[
+['Elemental','Magic','Built','Fighter','Fire, frost, storm and nature. Hit someone with two different ones and they react. Fire plus storm explodes.'],
+['Psionic','Magic','Built','Control','Lift someone off the ground with your mind, then throw them. You also get armor made of amethyst.'],
+['Holy','Magic','Built','Support','Our healer. One Mend gives a friend a quarter of their health back, and you can revive people from 6 blocks away.'],
+['Arcane','Magic','Planned','Fighter','Plain magic, no element. Missiles and barriers, plus ways to cancel what other casters are doing.'],
+['Shadow','Magic','Planned','Assassin','For sneaky players. You curse people from the dark and live off the health you drain.'],
+['Spatial','Magic','Planned','Control','Mostly teleporting. There will be portals, and a gravity well that pulls everyone into one spot.'],
+['Fist','Martial','Built','Fighter','Punches build up Combo and finishers spend it, so the longer you hold off, the harder the finisher hits.'],
+['Sword','Martial','Planned','Fighter','Pick this if you like parrying. Block at the right moment and you get to hit back.'],
+['Sword & Shield','Martial','Planned','Tank','For the friend who always ends up protecting everybody. You can stand over someone while they get revived.'],
+['Axe','Martial','Planned','Fighter','Slow swings that break shields and hurt more when the other person is already low.'],
+['Dagger','Martial','Planned','Assassin','Get behind people and make them bleed. Don\'t get caught.'],
+['Spear','Martial','Planned','Fighter','Keep everyone at the far end of a long stick.'],
+['Ironclad','Tech','Built','Tank','You wear a steam engine. Pull people in with a chain and hit them with pistons, but watch your Heat.'],
+['Engineer','Tech','Built','Control','Turns a random patch of grass into a safe spot. There are barricades and turrets, and a bubble that soaks up shots.'],
+['Pilot','Tech','Built','Siege','Your own mech, about 2.5 blocks tall and with its own health bar. Airships and ground vehicles come later.'],
+['Demolitionist','Tech','Planned','Siege','If it explodes or melts something, it goes here. Yes, there will be a flamethrower.'],
+['Field Medic','Tech','Planned','Support','Healing without magic. The part we\'re looking forward to is a drone that revives people.'],
+['Saboteur','Tech','Planned','Assassin','Breaks other people\'s stuff. You\'ll be able to hack an enemy turret and leave by grapple hook.'],
+['Shotgun','Firearms','Built','Fighter','Get close. It knocks people back and breaks shields, and Dragon\'s Breath shells set them on fire.'],
+['Pistol','Firearms','Started','Fighter','Cowboy stuff. Draw fast, fan the hammer.'],
+['SMG','Firearms','Started','Fighter','Run and shoot at the same time.'],
+['Rifle','Firearms','Started','Fighter','Fine at any distance. Mark someone and they take more damage from guns.'],
+['Sniper','Firearms','Started','Siege','Sit far away and wait for the headshot.'],
+['Heavy','Firearms','Started','Siege','Plant yourself somewhere and hold the trigger. Nobody will want to leave cover.']
+];
+const W='#7a4f28',G='#d9a531',S='#8d9aa4',D='#59636b',K='#2f373e',P='#cfd8de',C='#c9743a';
+const ICONS={
+'Elemental':[['o',7.5,3.3,3.3,'#ef5a28'],['o',12,7.8,3.3,'#67bdf0'],['o',7.5,12.2,3.3,'#58a83a'],['o',3,7.8,3.3,'#f5cf2e'],['r',7,1,1,2,'#ffd05a'],['r',6,3,3,2,'#ffd05a'],['r',11,6,3,1,'#e6f7ff'],['r',12,5,1,5,'#e6f7ff'],['r',6,11,2,2,'#b6ea86'],['r',8,13,1,1,'#b6ea86'],['r',3,5,1,2,'#fffbd0'],['r',2,7,3,1,'#fffbd0'],['r',2,8,1,2,'#fffbd0'],['r',7,7,2,2,'#fff']],
+'Psionic':[['r',7,0,2,4,'#c58bff'],['r',3,2,2,3,'#a56be8'],['r',11,2,2,3,'#a56be8'],['r',4,6,8,1,'#efe3ff'],['r',2,7,12,1,'#efe3ff'],['r',1,8,14,2,'#efe3ff'],['r',2,10,12,1,'#d9c4f2'],['r',4,11,8,1,'#d9c4f2'],['o',7.5,8.5,2.9,'#9a4fe0'],['r',7,8,2,2,'#2a1242'],['r',6,7,1,1,'#fff'],['r',5,13,2,2,'#a56be8'],['r',9,13,2,2,'#c58bff']],
+'Holy':[['r',7,0,2,16,'#ffcf3f'],['r',0,7,16,2,'#ffcf3f'],['l',2,2,13,13,'#e8a91c',1],['l',13,2,2,13,'#e8a91c',1],['o',7.5,7.5,4.6,'#ffcf3f'],['o',7.5,7.5,3,'#fff3b8'],['r',7,5,2,6,'#fff'],['r',5,7,6,2,'#fff']],
+'Arcane':[['r',7,0,2,16,'#d24fc4'],['r',0,7,16,2,'#d24fc4'],['r',6,3,4,10,'#e874da'],['r',3,6,10,4,'#e874da'],['r',5,5,6,6,'#f49be9'],['r',6,6,4,4,'#ffe0fb'],['r',2,2,2,2,'#7fd4ff'],['r',12,2,2,2,'#7fd4ff'],['r',2,12,2,2,'#7fd4ff'],['r',12,12,2,2,'#7fd4ff']],
+'Shadow':[['o',7,8,6.8,'#6b48b8'],['o',6.4,8,5.2,'#8d68dc'],['o',10.4,6.2,5.4,0],['r',12,10,2,2,'#c0293a'],['r',11,3,1,3,'#d9c4f2'],['r',10,4,3,1,'#d9c4f2']],
+'Spatial':[['o',7.5,7.5,7,'#2fb5b0'],['o',7.5,7.5,5.4,'#123a52'],['o',7,7.5,4,'#6a4bd6'],['o',8,7.5,2.4,'#b79bff'],['r',7,7,2,2,'#fff'],['r',3,4,2,1,'#b9fff5'],['r',11,11,2,1,'#b9fff5'],['r',4,11,1,1,'#b9fff5']],
+'Fist':[['r',3,2,2,3,'#b6c2ca'],['r',6,1,2,4,'#b6c2ca'],['r',9,1,2,4,'#b6c2ca'],['r',12,2,2,3,'#b6c2ca'],['r',3,4,11,7,'#76838d'],['r',3,4,11,1,'#9aa7b0'],['r',1,6,3,4,'#9aa7b0'],['r',2,9,6,2,'#b6c2ca'],['r',4,11,9,1,K],['r',4,12,9,3,G],['r',5,13,1,1,'#fff0b0'],['r',11,13,1,1,'#fff0b0']],
+'Sword':[['l',5,9,13,1,P,2],['l',6,9,14,1,'#f4f8fa',1],['l',2,8,6,12,G,2],['l',1,13,3,11,W,2],['r',0,14,2,2,G]],
+'Sword & Shield':[['l',9,7,14,1,P,2],['l',10,7,15,1,'#f4f8fa',1],['o',6.5,9.2,6.3,S],['o',6.5,9.2,5.1,'#2d6cb5'],['r',6,5,2,9,'#efe6d2'],['r',2,8,9,2,'#efe6d2'],['r',5,7,4,4,G],['r',6,8,2,2,'#fff0b0']],
+'Axe':[['l',2,14,10,3,W,2],['r',8,1,5,8,S],['r',12,0,2,10,'#eef4f7'],['r',6,2,3,4,D],['r',14,2,1,6,'#eef4f7'],['r',7,3,1,1,G]],
+'Dagger':[['l',4,9,1,2,P,2],['l',11,9,14,2,'#f4f8fa',2],['r',2,10,5,1,G],['r',9,10,5,1,G],['l',5,11,6,14,W,2],['l',10,11,9,14,'#5b3a1e',2],['r',1,5,1,2,'#c8323c'],['r',14,6,1,3,'#c8323c']],
+'Spear':[['l',1,14,10,5,W,2],['r',9,4,3,3,G],['l',11,4,13,2,P,3],['r',14,0,2,2,'#f4f8fa'],['r',8,8,2,3,'#c8323c'],['r',9,10,1,3,'#c8323c']],
+'Ironclad':[['r',1,5,2,7,S],['r',13,5,2,7,D],['r',4,1,8,2,C],['r',3,3,10,11,'#b86a34'],['r',3,3,2,11,C],['r',4,6,8,3,'#2a1d18'],['r',5,7,2,1,'#ffb13b'],['r',9,7,2,1,'#ffb13b'],['r',5,11,6,1,'#5b2f14'],['r',5,13,6,1,'#5b2f14'],['r',7,0,2,3,G],['r',1,2,2,2,'#eef4f7'],['r',13,1,2,2,'#eef4f7']],
+'Engineer':[['l',7,9,3,14,D,2],['l',7,9,11,14,K,2],['r',7,9,2,3,D],['r',2,4,9,5,C],['r',2,4,9,1,'#e89a5c'],['r',11,5,5,2,D],['r',4,1,4,3,G],['r',8,6,2,2,'#8fe0e8'],['r',1,5,1,3,K]],
+'Pilot':[['r',4,2,8,8,'#e3ad2d'],['r',5,3,6,3,'#8fd9ec'],['r',6,3,1,2,'#fff'],['r',1,3,3,6,'#b9761f'],['r',12,3,3,6,'#9c6117'],['r',0,9,4,3,S],['r',12,9,4,3,D],['r',4,8,8,1,K],['r',6,7,4,1,'#fff0b0'],['r',4,10,3,4,'#b9761f'],['r',9,10,3,4,'#9c6117'],['r',3,14,4,2,K],['r',9,14,4,2,K]],
+'Demolitionist':[['o',6.5,9.5,5.9,'#2b3138'],['o',5.6,8.6,4.2,'#434c55'],['r',3,6,2,2,'#aab7c0'],['r',9,2,3,3,D],['l',11,2,13,1,'#b98b52',1],['r',13,0,3,3,'#ff8a1f'],['r',14,1,1,1,'#fff3b8']],
+'Field Medic':[['r',5,2,6,1,D],['r',5,2,1,3,D],['r',10,2,1,3,D],['r',1,4,14,10,'#eef2f0'],['r',1,12,14,2,'#c3cdcb'],['r',5,6,2,1,'#d8384a'],['r',9,6,2,1,'#d8384a'],['r',4,7,8,2,'#d8384a'],['r',5,9,6,1,'#d8384a'],['r',6,10,4,1,'#b82838'],['r',7,11,2,1,'#b82838'],['r',5,7,1,1,'#ffb0b6']],
+'Saboteur':[['o',7.5,8,7,'#33414e'],['r',3,6,9,5,'#11181e'],['r',4,7,3,2,'#5be3f0'],['r',9,7,3,2,'#5be3f0'],['r',4,13,8,2,'#26313b'],['r',7,1,2,3,'#465867'],['l',14,1,12,4,'#ffe14a',1],['l',12,5,14,5,'#ffe14a',1],['l',14,5,13,8,'#ffe14a',1]],
+'Shotgun':[['r',0,5,10,1,P],['r',0,6,10,1,D],['r',0,7,10,1,S],['r',3,8,6,2,W],['r',9,5,3,4,G],['r',9,9,1,1,K],['l',11,7,14,10,W,2],['r',13,9,3,4,'#5b3a1e']],
+'Pistol':[['r',1,3,1,1,G],['r',1,4,10,2,S],['r',1,6,9,1,D],['r',7,3,4,5,D],['r',8,4,1,3,P],['r',11,4,2,4,S],['r',12,3,2,1,K],['l',10,8,12,12,W,3],['r',8,9,2,1,G]],
+'SMG':[['r',0,5,6,2,D],['r',1,5,1,2,P],['r',5,4,7,4,K],['r',5,4,7,1,D],['o',7,10,2.8,S],['o',7,10,1.3,D],['r',3,7,1,3,W],['r',10,8,2,4,W],['r',12,5,2,2,W],['r',13,5,3,5,W]],
+'Rifle':[['r',0,5,9,1,P],['r',0,6,3,1,D],['r',2,7,6,1,W],['r',3,6,5,1,W],['r',7,5,4,3,G],['r',7,8,1,2,D],['r',8,10,3,1,D],['r',11,7,1,3,D],['r',11,6,3,3,W],['r',13,7,3,4,'#5b3a1e'],['r',1,4,1,1,K]],
+'Sniper':[['r',0,7,10,1,S],['r',4,3,7,2,K],['r',3,3,1,2,'#8fe0e8'],['r',6,5,1,2,D],['r',9,5,1,2,D],['r',5,7,5,2,D],['r',4,8,4,1,W],['r',10,7,3,2,W],['r',12,8,4,3,W],['r',9,9,1,2,W],['l',3,8,1,13,K,1],['l',4,8,6,13,K,1]],
+'Heavy':[['r',0,3,9,1,P],['r',0,5,9,1,S],['r',0,7,9,1,P],['r',1,3,1,5,K],['r',6,3,1,5,K],['r',8,2,6,7,C],['r',8,2,6,1,'#e89a5c'],['r',14,4,2,1,D],['r',15,4,1,3,W],['r',10,9,2,2,D],['l',10,10,7,14,K,2],['l',11,10,13,14,K,2],['r',10,4,2,2,G]]
+};
+const SHOTS=[
+['gremlin','Gremlin','A Junker with a turret. Junkers get the goggles.'],
+['beastkin','Beastkin','This one picked Big Cat.'],
+['forgeborn','Forgeborn','Using Forge Breath, which cuts fire damage almost in half for 4 seconds.'],
+['pilot','Pilot','The mech, about to hit a husk.'],
+['elemental','Elemental','A fire wall and an ice barrier, both up at once.'],
+['psionic','Psionic','Thought Shield. The crystals show how much is left.'],
+['holy','Holy','Standing on Sanctuary Ground, where friends take less damage.'],
+['fist','Fist','Those gauntlets are made of geode.'],
+['ironclad','Ironclad','Enemy bullets lose half their damage going through that steam.'],
+['engineer','Engineer','Behind a barricade while the turret does the work.'],
+['shotgun','Shotgun',"Dragon's Breath. It does what you'd think."]
+];
+const $=i=>document.getElementById(i);
+const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt((h.length<7?'#'+[...h.slice(1)].map(c=>c+c).join(''):h).slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
+function bake(w,h,paint){
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});paint(x);
+  const d=x.getImageData(0,0,w,h),a=d.data,on=(i,j)=>i>=0&&j>=0&&i<w&&j<h&&a[(j*w+i)*4+3]>0,edge=[];
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(!on(i,j)&&(on(i-1,j)||on(i+1,j)||on(i,j-1)||on(i,j+1)))edge.push([i,j]);
+  x.setTransform(1,0,0,1,0,0);x.fillStyle='#17151f';edge.forEach(([i,j])=>x.fillRect(i,j,1,1));
+  return c;
+}
+function icon(name){
+  return bake(18,18,x=>{x.translate(1,1);
+    for(const [k,...v] of ICONS[name]){
+      if(k==='r'){x.fillStyle=v[4];x.fillRect(v[0],v[1],v[2],v[3])}
+      if(k==='o'){const [cx,cy,r,col,x0=0,y0=0,x1=16,y1=16]=v;for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++)if((i-cx)**2+(j-cy)**2<=r*r){if(col){x.fillStyle=col;x.fillRect(i,j,1,1)}else x.clearRect(i,j,1,1)}}
+      if(k==='l'){const [a,b,c,d,col,w]=v,n=Math.max(Math.abs(c-a),Math.abs(d-b));x.fillStyle=col;for(let i=0;i<=n;i++)x.fillRect(Math.round(a+(c-a)*i/n),Math.round(b+(d-b)*i/n),w,w)}
+    }});
+}
+const BW=28,BH=38;
+function body(r){
+  const o=r[5],T=o.T||12,L=o.L||12,y=8+T,foot=y+L,s=o.skin;
+  return bake(BW,BH,x=>{
+    x.translate(5,BH-1-foot);
+    const f=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+    f(4,y,4,L,o.legs);f(8,y,4,L,shade(o.legs,.82));
+    const b=o.boots||'#2d2a33';f(4,foot-3,4,3,b);f(8,foot-3,4,3,shade(b,.8));
+    f(4,8,8,T,o.top);f(10,8,2,T,shade(o.top,.82));f(4,y-2,8,1,'#5b3a1e');
+    f(0,8,4,T-4,shade(o.top,.92));f(12,8,4,T-4,shade(o.top,.76));f(0,8,4,1,o.top);
+    f(0,4+T,4,4,s);f(12,4+T,4,4,shade(s,.85));
+    f(4,0,8,8,s);f(11,2,1,6,shade(s,.85));f(4,0,8,2,o.hair);f(4,2,1,2,o.hair);f(11,2,1,2,o.hair);
+    f(5,4,2,1,'#fff');f(9,4,2,1,'#fff');f(6,4,1,1,o.eye);f(9,4,1,1,o.eye);f(7,6,2,1,shade(s,.7));
+    r[6].forEach(p=>f(...p));
+  });
+}
+const bodies=Object.fromEntries(RACES.map(r=>[r[0],body(r)]));
+const icons=Object.fromEntries(CLASSES.map(c=>[c[0],icon(c[0])]));
+const esc=t=>t.replace(/&/g,'&amp;');
+
+const tab=document.createElement('link');tab.rel='icon';tab.href=icons.Pilot.toDataURL();document.head.append(tab);
+
+let pick={race:'',classes:[]};
+try{const old=JSON.parse(localStorage.getItem('roster-pick'));if(old&&(!old.race||bodies[old.race])&&Array.isArray(old.classes)&&old.classes.every(c=>icons[c]))pick={race:old.race||'',classes:old.classes.slice(0,2)}}catch{}
+
+$('raceGrid').innerHTML=RACES.map(([n,st,t,g,w])=>`<button class="card" type="button" data-race="${n}" aria-pressed="false"><img alt="" src="${bodies[n].toDataURL()}"><span><b class="n">${n}</b><span class="meta"><span class="tag ${st}">${st}</span></span><span>${t}</span><span class="good">${g}</span><span class="weak">${w}</span></span></button>`).join('');
+document.querySelectorAll('[data-g]').forEach(el=>{el.innerHTML=CLASSES.filter(c=>c[1]===el.dataset.g).map(([n,,st,role,t])=>`<button class="card" type="button" data-class="${esc(n)}" aria-pressed="false"><img alt="" src="${icons[n].toDataURL()}"><span><b class="n">${esc(n)}</b><span class="meta"><span class="tag ${st}" style="display:inline">${st}</span> · ${role}</span><span>${t}</span></span></button>`).join('')});
+$('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. We can\'t build them all at once, so tell us which one you want.</figure>';
+document.querySelectorAll('#asked').forEach(el=>el.insertAdjacentHTML('beforeend',[
+['A gremlin in a mech in a mech','Gremlin','Gremlin Pilot with Elemental. The first mech works, and the bigger mech around it is planned for Age IV.'],
+['A ground controlling magic healer and buffer','Forgeborn','That became Holy with some Engineer, on a Forgeborn who can boost the team\'s gear.'],
+['A martial artist who punches and has a stand','Beastkin','Went with Beastkin, Fist and a bit of Psionic.']
+].map(([q,r,t])=>`<div><img alt="" src="${bodies[r].toDataURL()}"><span><q>${q}</q>${t}</span></div>`).join('')));
+
+function scene(){
+  const c=$('scene'),px=c.clientWidth>=1000?4:c.clientWidth>=600?3:2.5,w=c.width=Math.ceil(c.clientWidth/px),h=c.height=Math.ceil(c.clientHeight/px),x=c.getContext('2d');
+  const f=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(Math.round(a),Math.round(b),Math.round(ww),Math.round(hh))},floor=h-20;
+  ['#86cbe9','#93d2ec','#a3daef','#b6e2f2','#cbebf4','#dff2f3'].forEach((col,i)=>f(0,i*floor/6,w,floor/6+1,col));
+  if(w>=200){f(w*.62,10,14,14,'#fff6c9');f(w*.62+2,12,10,10,'#ffffff')}
+  (w<200?[[.04,.52],[.72,.62]]:w<300?[[.05,.55],[.36,.46],[.88,.56]]:[[.03,.5],[.5,.2],[.55,.42],[.9,.46]]).forEach(([a,b])=>{f(w*a,h*b,34,5,'#fff');f(w*a+6,h*b-4,18,4,'#fff');f(w*a+4,h*b+5,26,2,'#e6f3f7')});
+  const hill=(col,base,amp,step,ph)=>{for(let i=0;i<w;i+=step){const t=base-Math.round((Math.sin(i*.021+ph)+Math.sin(i*.053+ph*2)*.5)*amp/4)*4;f(i,t,step,h-t,col)}};
+  hill('#8fbfd0',floor-46,11,8,1.2);hill('#6fa890',floor-28,8,6,4);
+  const cx=Math.max(4,w*.1-10),cy=floor-62;
+  [[0,16,12,46],[40,16,12,46],[14,26,24,36],[20,4,12,58]].forEach(([a,b,ww,hh])=>{f(cx+a,cy+b,ww,hh,'#cfc6dc');f(cx+a+ww-3,cy+b,3,hh,'#a99fbd');for(let i=0;i<ww;i+=4)f(cx+a+i,cy+b-2,2,2,'#cfc6dc')});
+  [[4,24],[44,24],[24,14],[24,28]].forEach(([a,b])=>f(cx+a,cy+b,4,6,'#4a3568'));f(cx+22,cy+48,8,14,'#4a3568');
+  [[5,-2],[45,-2],[25,-14]].forEach(([a,b])=>{f(cx+a,cy+b+4,1,14,'#5b3a1e');f(cx+a+1,cy+b+4,8,5,'#7a4fb0')});
+  const gx=Math.min(w-62,w*.86-10),gy=floor-50;
+  f(gx,gy+18,54,32,'#a5532a');f(gx+46,gy+18,8,32,'#83401f');[0,14,28].forEach(a=>{f(gx+a,gy+12,14,8,'#c9743a');f(gx+a,gy+10,4,4,'#c9743a')});
+  [[8,0],[36,-8]].forEach(([a,b])=>{f(gx+a,gy+b-4,7,24-b,'#59636b');f(gx+a-1,gy+b-6,9,3,'#3d464d');f(gx+a+4,gy+b-16,10,7,'#f1f4f4');f(gx+a+10,gy+b-24,14,8,'#ffffff')});
+  [6,20,34].forEach(a=>f(gx+a,gy+30,8,7,'#ffd87a'));
+  const ax=w<200?w*.5:w<300?w*.62:w*.7,ay=w<200?h*.44:w<300?h*.37:h*.2,oval=(ox,oy,rx,ry,col,lo=-1,hi=1)=>{for(let j=-ry;j<=ry;j++){const v=j/ry;if(v<lo||v>hi)continue;const q=rx*Math.sqrt(1-v*v);f(ox-q,oy+j,q*2,1,col)}};
+  oval(ax+28,ay+12,34,12,'#c8443a');oval(ax+28,ay+12,34,12,'#a5342d',.35);oval(ax+28,ay+12,34,12,'#e36a55',-1,-.55);f(ax+20,ay,3,24,'#efe0b8');f(ax+38,ay+1,3,23,'#efe0b8');
+  f(ax-10,ay+6,8,12,'#d9a531');[8,24,44].forEach(a=>f(ax+a,ay+22,1,12,'#4a3524'));f(ax+2,ay+33,50,3,'#a5703a');f(ax+5,ay+36,44,6,'#7a4f28');f(ax+10,ay+42,34,2,'#5b3a1e');f(ax-2,ay+34,4,2,'#59636b');f(ax-4,ay+30,2,10,'#8d9aa4');[14,26,38].forEach(a=>f(ax+a,ay+37,3,3,'#8fd9ec'));
+  hill('#5d9a45',floor-8,2,10,2);
+  f(0,floor,w,h-floor,'#4b8638');for(let i=0;i<w;i+=7)f(i,floor+(i*13)%9,3,1,'#6bb04e');f(0,h-6,w,6,'#38622f');
+  const put=(img,cxx,feet,s)=>{x.imageSmoothingEnabled=false;const a=Math.round(cxx-img.width*s/2);x.fillStyle='#0003';x.fillRect(a+4*s,feet-1,(img.width-8)*s,3);x.drawImage(img,a,Math.round(feet-img.height*s+1),img.width*s,img.height*s)};
+  x.imageSmoothingEnabled=false;
+  const lead=pick.race?[pick.race]:w<200?['Gremlin']:['Beastkin','Gremlin','Forgeborn'],rest=RACES.map(r=>r[0]).filter(n=>!lead.includes(n)),gap=lead.length*21+10,half=Math.max(1,Math.min(Math.ceil(rest.length/2),Math.floor((w/2-gap-5)/16))),st=(w/2-gap-5)/half;
+  rest.forEach((n,i)=>{const side=i%2?1:-1,k=Math.floor(i/2),at=w/2+side*(gap+st*(k+.5));if(k<half)put(bodies[n],at,floor+3+(k%2)*3,1)});
+  lead.forEach((n,i)=>put(bodies[n],w/2+(i-(lead.length-1)/2)*44,h-7,2));
+  if(pick.race||pick.classes.length){const y=h-7-46;pick.classes.forEach((n,i)=>{const img=icons[n],s=2;x.drawImage(img,Math.round(w/2+(i?-24-img.width*s+6:16)),y+(i?4:0),img.width*s,img.height*s)})}
+}
+
+const LINES="I'm a \nIn a fight I \nMy team wants me around because \nThe move I'd show off is ";
+const wish=()=>{const t=$('wish').value.trim();return t===LINES.trim()?'':t};
+const picked=()=>pick.race||pick.classes.length;
+const words=()=>['Cogs & Crowns',...(picked()?[`Race: ${pick.race||'not sure yet'}`,`Main class: ${pick.classes[0]||'not sure yet'}`]:[]),...(pick.classes[1]?[`Second class: ${pick.classes[1]}`]:[]),...(wish()?[`Dream character:\n${wish()}`]:[])].join('\n');
+function bar(){
+  const [a,b]=pick.classes,name=[pick.race,a].filter(Boolean).join(' '),el=$('pick'),w=wish();
+  el.textContent=name||(w?'Dream character written':'Nothing picked yet');
+  const hint=document.createElement('small');
+  hint.textContent=(!name?w?'You can tap a race and a class too.':'Tap a race and up to two classes.':!pick.race?'Now tap a race.':!a?'Now tap a main class.':b?`with ${b} mixed in`:'There\'s room for a second class.')+(name&&w?' Your dream character is included.':'');
+  el.append(hint);
+  $('clear').disabled=!name;$('copy').disabled=!name&&!w;$('text').hidden=true;$('copy').textContent='Copy my answer';
+  try{localStorage.setItem('roster-pick',JSON.stringify(pick));localStorage.setItem('roster-wish',$('wish').value)}catch{}
+}
+function show(){
+  document.querySelectorAll('.card').forEach(b=>{const r=b.dataset.race,i=pick.classes.indexOf(b.dataset.class),on=r?r===pick.race:i>=0;b.setAttribute('aria-pressed',on);b.dataset.as=r?'Your race':i?'Second class':'Main class'});
+  bar();
+  scene();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.card');if(!c)return;
+  if(c.dataset.race)pick.race=pick.race===c.dataset.race?'':c.dataset.race;
+  else{const n=c.dataset.class,i=pick.classes.indexOf(n);if(i>=0)pick.classes.splice(i,1);else pick.classes=[...pick.classes.slice(0,1),n]}
+  show();
+});
+try{$('wish').value=localStorage.getItem('roster-wish')||''}catch{}
+$('wish').addEventListener('input',bar);
+$('lines').addEventListener('click',()=>{const t=$('wish');if(!t.value.trim())t.value=LINES;t.focus();const end=t.value.indexOf('\n');if(t.value===LINES)t.setSelectionRange(end,end);bar()});
+$('clear').addEventListener('click',()=>{pick={race:'',classes:[]};show()});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now paste it in our chat'}
+  catch{const t=$('text');t.value=words();t.hidden=false;t.focus();t.select();$('copy').textContent='Copy the text below'}
+});
+const sizes=new ResizeObserver(scene);sizes.observe($('stage'));
+show();
+}
+</script>
+</body>
+</html>
