@@ -99,7 +99,7 @@ figcaption b{font-size:26px;display:block;margin-bottom:3px}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Who would you play in Cogs & Crowns?</h1>
-    <p>Tap a race and a class or two, and write down the character you've got in your head. Then copy it into our chat. We'll use the answers to decide what to build next.</p>
+    <p>Tap a race and a class or two, and write down the character you've got in your head. Then send me a DM of your answer. We'll use the answers to decide what to build next.</p>
   </div>
 </header>
 
@@ -194,7 +194,7 @@ const CLASSES=[
 ['Spear','Martial','Planned','Fighter','Keep everyone at the far end of a long stick.'],
 ['Ironclad','Tech','Built','Tank','You wear a steam engine. Pull people in with a chain and hit them with pistons, but watch your Heat.'],
 ['Engineer','Tech','Built','Control','Turns a random patch of grass into a safe spot. There are barricades and turrets, and a bubble that soaks up shots.'],
-['Pilot','Tech','Built','Siege','Your own mech, about 2.5 blocks tall and with its own health bar. Airships and ground vehicles come later.'],
+['Pilot','Tech','Built','Siege','For anything you can fly, drive or climb into. Airships, ground vehicles and mechs all count, and from Age III you pick one to focus on.'],
 ['Demolitionist','Tech','Planned','Siege','If it explodes or melts something, it goes here. Yes, there will be a flamethrower.'],
 ['Field Medic','Tech','Planned','Support','Healing without magic. The part we\'re looking forward to is a drone that revives people.'],
 ['Saboteur','Tech','Planned','Assassin','Breaks other people\'s stuff. You\'ll be able to hack an enemy turret and leave by grapple hook.'],
@@ -221,7 +221,7 @@ const ICONS={
 'Spear':[['l',1,14,10,5,W,2],['r',9,4,3,3,G],['l',11,4,13,2,P,3],['r',14,0,2,2,'#f4f8fa'],['r',8,8,2,3,'#c8323c'],['r',9,10,1,3,'#c8323c']],
 'Ironclad':[['r',1,5,2,7,S],['r',13,5,2,7,D],['r',4,1,8,2,C],['r',3,3,10,11,'#b86a34'],['r',3,3,2,11,C],['r',4,6,8,3,'#2a1d18'],['r',5,7,2,1,'#ffb13b'],['r',9,7,2,1,'#ffb13b'],['r',5,11,6,1,'#5b2f14'],['r',5,13,6,1,'#5b2f14'],['r',7,0,2,3,G],['r',1,2,2,2,'#eef4f7'],['r',13,1,2,2,'#eef4f7']],
 'Engineer':[['l',7,9,3,14,D,2],['l',7,9,11,14,K,2],['r',7,9,2,3,D],['r',2,4,9,5,C],['r',2,4,9,1,'#e89a5c'],['r',11,5,5,2,D],['r',4,1,4,3,G],['r',8,6,2,2,'#8fe0e8'],['r',1,5,1,3,K]],
-'Pilot':[['r',4,2,8,8,'#e3ad2d'],['r',5,3,6,3,'#8fd9ec'],['r',6,3,1,2,'#fff'],['r',1,3,3,6,'#b9761f'],['r',12,3,3,6,'#9c6117'],['r',0,9,4,3,S],['r',12,9,4,3,D],['r',4,8,8,1,K],['r',6,7,4,1,'#fff0b0'],['r',4,10,3,4,'#b9761f'],['r',9,10,3,4,'#9c6117'],['r',3,14,4,2,K],['r',9,14,4,2,K]],
+'Pilot':[['o',7.5,7.5,7.8,'#b06f2a'],['o',7.5,7.5,7.8,'#8a5420',8,8],['o',7.5,7.5,6.1,''],['r',1,8,14,2,S],['r',7,9,2,6,S],['r',6,7,4,4,'#e3ad2d'],['r',6,7,2,1,'#fff0b0'],['r',5,0,3,1,'#dba35e'],['r',1,4,1,2,'#dba35e']],
 'Demolitionist':[['o',6.5,9.5,5.9,'#2b3138'],['o',5.6,8.6,4.2,'#434c55'],['r',3,6,2,2,'#aab7c0'],['r',9,2,3,3,D],['l',11,2,13,1,'#b98b52',1],['r',13,0,3,3,'#ff8a1f'],['r',14,1,1,1,'#fff3b8']],
 'Field Medic':[['r',5,2,6,1,D],['r',5,2,1,3,D],['r',10,2,1,3,D],['r',1,4,14,10,'#eef2f0'],['r',1,12,14,2,'#c3cdcb'],['r',5,6,2,1,'#d8384a'],['r',9,6,2,1,'#d8384a'],['r',4,7,8,2,'#d8384a'],['r',5,9,6,1,'#d8384a'],['r',6,10,4,1,'#b82838'],['r',7,11,2,1,'#b82838'],['r',5,7,1,1,'#ffb0b6']],
 'Saboteur':[['o',7.5,8,7,'#33414e'],['r',3,6,9,5,'#11181e'],['r',4,7,3,2,'#5be3f0'],['r',9,7,3,2,'#5be3f0'],['r',4,13,8,2,'#26313b'],['r',7,1,2,3,'#465867'],['l',14,1,12,4,'#ffe14a',1],['l',12,5,14,5,'#ffe14a',1],['l',14,5,13,8,'#ffe14a',1]],
@@ -236,7 +236,7 @@ const SHOTS=[
 ['gremlin','Gremlin','A Junker with a turret. Junkers get the goggles.'],
 ['beastkin','Beastkin','This one picked Big Cat.'],
 ['forgeborn','Forgeborn','Using Forge Breath, which cuts fire damage almost in half for 4 seconds.'],
-['pilot','Pilot','The mech, about to hit a husk.'],
+['pilot','Pilot','A mech, about to hit a husk. Airships and ground vehicles are Pilot too.'],
 ['elemental','Elemental','A fire wall and an ice barrier, both up at once.'],
 ['psionic','Psionic','Thought Shield. The crystals show how much is left.'],
 ['holy','Holy','Standing on Sanctuary Ground, where friends take less damage.'],
@@ -292,7 +292,7 @@ $('raceGrid').innerHTML=RACES.map(([n,st,t,g,w])=>`<button class="card" type="bu
 document.querySelectorAll('[data-g]').forEach(el=>{el.innerHTML=CLASSES.filter(c=>c[1]===el.dataset.g).map(([n,,st,role,t])=>`<button class="card" type="button" data-class="${esc(n)}" aria-pressed="false"><img alt="" src="${icons[n].toDataURL()}"><span><b class="n">${esc(n)}</b><span class="meta"><span class="tag ${st}" style="display:inline">${st}</span> · ${role}</span><span>${t}</span></span></button>`).join('')});
 $('shots').innerHTML=SHOTS.map(([f,n,t])=>`<figure><img src="photos/${f}.jpg" alt="${n} in the game" loading="lazy" width="800" height="600"><figcaption><b class="n">${n}</b>${t}</figcaption></figure>`).join('')+'<figure class="next"><b class="n">Not in yet</b>9 races and 11 classes are still only plans, and 5 of the gun classes are half done. We can\'t build them all at once, so tell us which one you want.</figure>';
 document.querySelectorAll('#asked').forEach(el=>el.insertAdjacentHTML('beforeend',[
-['A gremlin in a mech in a mech','Gremlin','Gremlin Pilot with Elemental. The first mech works, and the bigger mech around it is planned for Age IV.'],
+['A gremlin in a mech in a mech','Gremlin','Gremlin Pilot with a mech that can pilot another larger mech.'],
 ['A ground controlling magic healer and buffer','Forgeborn','That became Holy with some Engineer, on a Forgeborn who can boost the team\'s gear.'],
 ['A martial artist who punches and has a stand','Beastkin','Went with Beastkin, Fist and a bit of Psionic.']
 ].map(([q,r,t])=>`<div><img alt="" src="${bodies[r].toDataURL()}"><span><q>${q}</q>${t}</span></div>`).join('')));
@@ -323,7 +323,8 @@ function scene(){
   const lead=pick.race?[pick.race]:w<200?['Gremlin']:['Beastkin','Gremlin','Forgeborn'],rest=RACES.map(r=>r[0]).filter(n=>!lead.includes(n)),gap=lead.length*21+10,half=Math.max(1,Math.min(Math.ceil(rest.length/2),Math.floor((w/2-gap-5)/16))),st=(w/2-gap-5)/half;
   rest.forEach((n,i)=>{const side=i%2?1:-1,k=Math.floor(i/2),at=w/2+side*(gap+st*(k+.5));if(k<half)put(bodies[n],at,floor+3+(k%2)*3,1)});
   lead.forEach((n,i)=>put(bodies[n],w/2+(i-(lead.length-1)/2)*44,h-7,2));
-  if(pick.race||pick.classes.length){const y=h-7-46;pick.classes.forEach((n,i)=>{const img=icons[n],s=2;x.drawImage(img,Math.round(w/2+(i?-24-img.width*s+6:16)),y+(i?4:0),img.width*s,img.height*s)})}
+  if(pick.race){const y=h-7-46;pick.classes.forEach((n,i)=>{const img=icons[n],s=2;x.drawImage(img,Math.round(w/2+(i?-24-img.width*s+6:16)),y+(i?4:0),img.width*s,img.height*s)})}
+  else pick.classes.forEach((n,i)=>x.drawImage(icons[n],Math.round(w/2+(pick.classes.length>1?i*20-19:-9)),h-7-80));
 }
 
 const LINES="I'm a \nIn a fight I \nMy team wants me around because \nThe move I'd show off is ";
@@ -355,7 +356,7 @@ $('wish').addEventListener('input',bar);
 $('lines').addEventListener('click',()=>{const t=$('wish');if(!t.value.trim())t.value=LINES;t.focus();const end=t.value.indexOf('\n');if(t.value===LINES)t.setSelectionRange(end,end);bar()});
 $('clear').addEventListener('click',()=>{pick={race:'',classes:[]};show()});
 $('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now paste it in our chat'}
+  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now DM it to me'}
   catch{const t=$('text');t.value=words();t.hidden=false;t.focus();t.select();$('copy').textContent='Copy the text below'}
 });
 const sizes=new ResizeObserver(scene);sizes.observe($('stage'));
