@@ -107,7 +107,7 @@ figcaption b{font-size:26px;display:block;margin-bottom:3px}
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Who would you play in Cogs & Crowns?</h1>
-    <p>Tap a race, a main class and any extras you like. Write down your dream character too, then send Dust a DM of your answer. I'll use the answers to decide what to build next.</p>
+    <p>Tap a race, a main class and any extras you like. Write down your dream character too, then send me your answer in a DM. I'll use the answers to decide what to build next.</p>
   </div>
 </header>
 
@@ -383,7 +383,7 @@ $('lines').addEventListener('click',()=>{const t=$('wish');if(!t.value.trim())t.
 $('pick').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('mix'+(a.hash==='#tech'?'Tech':'Arcane')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})});
 $('clear').addEventListener('click',()=>{pick={race:'',classes:[]};show()});
 $('copy').addEventListener('click',async()=>{
-  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now DM it to Dust'}
+  try{await navigator.clipboard.writeText(words());$('copy').textContent='Copied, now DM it to me'}
   catch{const t=$('text');t.value=words();t.hidden=false;t.focus();t.select();$('copy').textContent='Copy the text below'}
 });
 const sizes=new ResizeObserver(scene);sizes.observe($('stage'));
